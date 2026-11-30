@@ -21,6 +21,7 @@
           <li><a href="#colores">Colores</a></li>
           <li><a href="#botones">Botones</a></li>
           <li><a href="#formularios">Formularios</a></li>
+          <li><a href="#tarjetas">Tarjetas</a></li>
         </ul>
       </nav>
     </div>
@@ -145,6 +146,83 @@
             <button type="reset" class="btn btn--secundario btn--contorno">Limpiar</button>
           </div>
         </form>
+      </section>
+
+      <!-- Tarjetas -->
+      <section class="seccion" id="tarjetas" aria-labelledby="titulo-tarjetas">
+        <h2 id="titulo-tarjetas">Tarjetas de animales</h2>
+        <p class="seccion__descripcion">La clase <code>.card</code> agrupa la información de cada animal. Con <code>.card--urgente</code>, <code>.card--atencion</code> o <code>.card--estable</code> se agrega el borde de color.</p>
+
+        <div class="grid">
+          <article class="card card--urgente">
+            <div class="card__media" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="15" cy="28" rx="6" ry="8"/><ellipse cx="49" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="5.5" ry="7.5"/><ellipse cx="40" cy="15" rx="5.5" ry="7.5"/></svg>
+            </div>
+            <div class="card__cuerpo">
+              <div class="card__etiquetas">
+                <span class="badge badge--alta">Urgencia alta</span>
+                <span class="badge badge--tratamiento">En tratamiento</span>
+              </div>
+              <h3 class="card__titulo">Luna</h3>
+              <p class="card__subtitulo">Perra mestiza · Caso #R-0142</p>
+              <dl class="card__datos">
+                <dt>Edad aprox.</dt><dd>2 años</dd>
+                <dt>Lugar</dt><dd>Av. Universitaria</dd>
+                <dt>Rescate</dt><dd>24/11/2026</dd>
+              </dl>
+            </div>
+            <div class="card__pie">
+              <a href="#tarjetas" class="btn btn--primario btn--sm">Ver ficha</a>
+              <button type="button" class="btn btn--primario btn--contorno btn--sm">Editar</button>
+            </div>
+          </article>
+
+          <article class="card card--atencion">
+            <div class="card__media card__media--gato" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="15" cy="28" rx="6" ry="8"/><ellipse cx="49" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="5.5" ry="7.5"/><ellipse cx="40" cy="15" rx="5.5" ry="7.5"/></svg>
+            </div>
+            <div class="card__cuerpo">
+              <div class="card__etiquetas">
+                <span class="badge badge--media">Urgencia media</span>
+                <span class="badge badge--rescatado">Rescatado</span>
+              </div>
+              <h3 class="card__titulo">Michi</h3>
+              <p class="card__subtitulo">Gato atigrado · Caso #R-0147</p>
+              <dl class="card__datos">
+                <dt>Edad aprox.</dt><dd>8 meses</dd>
+                <dt>Lugar</dt><dd>Parque central</dd>
+                <dt>Rescate</dt><dd>27/11/2026</dd>
+              </dl>
+            </div>
+            <div class="card__pie">
+              <a href="#tarjetas" class="btn btn--primario btn--sm">Ver ficha</a>
+              <button type="button" class="btn btn--primario btn--contorno btn--sm">Editar</button>
+            </div>
+          </article>
+
+          <article class="card card--estable">
+            <div class="card__media" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="15" cy="28" rx="6" ry="8"/><ellipse cx="49" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="5.5" ry="7.5"/><ellipse cx="40" cy="15" rx="5.5" ry="7.5"/></svg>
+            </div>
+            <div class="card__cuerpo">
+              <div class="card__etiquetas">
+                <span class="badge badge--baja">Urgencia baja</span>
+                <span class="badge badge--adopcion">En adopción</span>
+              </div>
+              <h3 class="card__titulo">Rocky</h3>
+              <p class="card__subtitulo">Perro labrador · Caso #R-0121</p>
+              <dl class="card__datos">
+                <dt>Edad aprox.</dt><dd>4 años</dd>
+                <dt>Lugar</dt><dd>Mercado municipal</dd>
+                <dt>Rescate</dt><dd>02/11/2026</dd>
+              </dl>
+            </div>
+            <div class="card__pie">
+              <a href="#tarjetas" class="btn btn--primario btn--sm">Ver ficha</a>
+              <button type="button" class="btn btn--secundario btn--sm">Solicitar adopción</button>
+            </div>
+          </article>
+        </div>
       </section>
 
     </div>

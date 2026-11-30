@@ -529,3 +529,101 @@ select.control {
   background-position: right var(--espacio-3) center;
   cursor: pointer;
 }
+
+
+/* ---------------------------------------------------------
+   6. TARJETAS (CARDS)
+   Para mostrar la ficha de cada animal rescatado.
+   --------------------------------------------------------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-sm);
+  overflow: hidden;
+  transition: box-shadow var(--transicion), transform var(--transicion);
+}
+
+.card:hover {
+  box-shadow: var(--sombra-md);
+  transform: translateY(-3px);
+}
+
+/* Si algo dentro de la tarjeta tiene el foco se resalta toda */
+.card:focus-within {
+  border-color: var(--color-primario);
+  box-shadow: var(--sombra-md), var(--anillo-foco);
+}
+
+/* Zona de la imagen (aquí va un ícono mientras no haya fotos) */
+.card__media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-primario-claro);
+  color: var(--color-primario);
+}
+
+.card__media svg {
+  width: 64px;
+  height: 64px;
+}
+
+.card__media--gato  { background-color: var(--color-secundario-claro); color: var(--color-secundario); }
+.card__media--otro  { background-color: var(--color-exito-claro); color: var(--color-exito); }
+
+.card__cuerpo {
+  flex: 1;
+  padding: var(--espacio-5);
+}
+
+.card__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  margin-bottom: var(--espacio-3);
+}
+
+.card__titulo {
+  margin-bottom: var(--espacio-1);
+}
+
+.card__subtitulo {
+  margin-bottom: var(--espacio-4);
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+/* Lista de datos del animal (especie, edad, lugar...) */
+.card__datos {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--espacio-1) var(--espacio-3);
+  margin: 0;
+  font-size: var(--texto-sm);
+}
+
+.card__datos dt {
+  font-weight: 600;
+  color: var(--color-texto-suave);
+}
+
+.card__datos dd {
+  margin: 0;
+}
+
+.card__pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  padding: var(--espacio-4) var(--espacio-5);
+  border-top: 1px solid var(--color-borde);
+  background-color: var(--color-fondo);
+}
+
+/* Borde de color a la izquierda según la urgencia del caso */
+.card--urgente  { border-left: 6px solid var(--color-error); }
+.card--atencion { border-left: 6px solid var(--color-advertencia); }
+.card--estable  { border-left: 6px solid var(--color-exito); }
