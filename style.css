@@ -296,3 +296,117 @@ code {
   font-size: var(--texto-sm);
   color: var(--color-texto-suave);
 }
+
+
+/* ---------------------------------------------------------
+   4. BOTONES
+   .btn tiene lo común y los modificadores (.btn--primario,
+   .btn--secundario, .btn--peligro) solo cambian los colores.
+   --------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-height: 44px; /* tamaño mínimo cómodo para tocar en el celular */
+  padding: var(--espacio-2) var(--espacio-5);
+  font-family: inherit;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 2px solid transparent;
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+  transition: background-color var(--transicion),
+              border-color var(--transicion),
+              box-shadow var(--transicion),
+              transform var(--transicion);
+}
+
+.btn:focus {
+  outline: 3px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Primario: la acción principal de la pantalla */
+.btn--primario {
+  background-color: var(--color-primario);
+  color: #fff;
+}
+
+.btn--primario:hover {
+  background-color: var(--color-primario-oscuro);
+  color: #fff;
+}
+
+/* Secundario: acciones de apoyo */
+.btn--secundario {
+  background-color: var(--color-secundario);
+  color: #fff;
+}
+
+.btn--secundario:hover {
+  background-color: var(--color-secundario-oscuro);
+  color: #fff;
+}
+
+.btn--secundario:focus {
+  outline-color: var(--color-secundario);
+}
+
+/* Peligro: eliminar, cancelar un rescate, etc. */
+.btn--peligro {
+  background-color: var(--color-error);
+  color: #fff;
+}
+
+.btn--peligro:hover {
+  background-color: var(--color-error-oscuro);
+  color: #fff;
+}
+
+.btn--peligro:focus {
+  outline-color: var(--color-error);
+}
+
+/* Variante con borde, sirve con cualquiera de los colores */
+.btn--contorno {
+  background-color: transparent;
+  border-color: currentColor;
+}
+
+.btn--primario.btn--contorno   { color: var(--color-primario); }
+.btn--secundario.btn--contorno { color: var(--color-secundario); }
+.btn--peligro.btn--contorno    { color: var(--color-error); }
+
+.btn--primario.btn--contorno:hover   { background-color: var(--color-primario-claro); color: var(--color-primario-oscuro); }
+.btn--secundario.btn--contorno:hover { background-color: var(--color-secundario-claro); color: var(--color-secundario-oscuro); }
+.btn--peligro.btn--contorno:hover    { background-color: var(--color-error-claro); color: var(--color-error-oscuro); }
+
+/* Tamaños */
+.btn--sm {
+  min-height: 36px;
+  padding: var(--espacio-1) var(--espacio-3);
+  font-size: var(--texto-xs);
+}
+
+.btn--bloque {
+  width: 100%;
+}
+
+/* Deshabilitado (funciona con el atributo disabled o aria-disabled) */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background-color: var(--color-deshabilitado);
+  border-color: transparent;
+  color: var(--color-texto-suave);
+  cursor: not-allowed;
+  transform: none;
+}

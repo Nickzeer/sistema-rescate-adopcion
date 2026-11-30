@@ -19,6 +19,7 @@
       <nav class="encabezado__nav" aria-label="Componentes">
         <ul>
           <li><a href="#colores">Colores</a></li>
+          <li><a href="#botones">Botones</a></li>
         </ul>
       </nav>
     </div>
@@ -53,6 +54,33 @@
             <div class="muestra__color"></div>
             <div class="muestra__info"><strong>Advertencia</strong><code>--color-advertencia</code></div>
           </div>
+        </div>
+      </section>
+
+      <!-- Botones -->
+      <section class="seccion" id="botones" aria-labelledby="titulo-botones">
+        <h2 id="titulo-botones">Botones</h2>
+        <p class="seccion__descripcion">Clase base <code>.btn</code> más un modificador de color. Pasa el mouse o usa la tecla Tab para ver los estados <code>:hover</code> y <code>:focus</code>.</p>
+
+        <h3 class="subtitulo">Tipos</h3>
+        <div class="fila">
+          <button type="button" class="btn btn--primario">Registrar rescate</button>
+          <button type="button" class="btn btn--secundario">Ver historial</button>
+          <button type="button" class="btn btn--peligro">Eliminar registro</button>
+        </div>
+
+        <h3 class="subtitulo">Con borde</h3>
+        <div class="fila">
+          <button type="button" class="btn btn--primario btn--contorno">Editar</button>
+          <button type="button" class="btn btn--secundario btn--contorno">Exportar</button>
+          <button type="button" class="btn btn--peligro btn--contorno">Cancelar</button>
+        </div>
+
+        <h3 class="subtitulo">Tamaños y estados</h3>
+        <div class="fila">
+          <button type="button" class="btn btn--primario btn--sm">Pequeño</button>
+          <a href="#formularios" class="btn btn--secundario">Enlace como botón</a>
+          <button type="button" class="btn btn--primario" disabled>Deshabilitado</button>
         </div>
       </section>
 
