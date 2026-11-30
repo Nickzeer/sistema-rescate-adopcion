@@ -20,6 +20,7 @@
         <ul>
           <li><a href="#colores">Colores</a></li>
           <li><a href="#botones">Botones</a></li>
+          <li><a href="#formularios">Formularios</a></li>
         </ul>
       </nav>
     </div>
@@ -82,6 +83,68 @@
           <a href="#formularios" class="btn btn--secundario">Enlace como botón</a>
           <button type="button" class="btn btn--primario" disabled>Deshabilitado</button>
         </div>
+      </section>
+
+      <!-- Formularios -->
+      <section class="seccion" id="formularios" aria-labelledby="titulo-formularios">
+        <h2 id="titulo-formularios">Formularios</h2>
+        <p class="seccion__descripcion">Los campos usan la clase <code>.control</code> dentro de un <code>.campo</code>. Al hacer clic o llegar con Tab se marca el borde con el color primario.</p>
+
+        <form class="formulario" action="#" method="get">
+          <div class="formulario__fila">
+            <div class="campo">
+              <label class="campo__etiqueta campo__etiqueta--requerido" for="nombre">Nombre del animal</label>
+              <input class="control" type="text" id="nombre" name="nombre" placeholder="Ej. Luna" required>
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta campo__etiqueta--requerido" for="especie">Especie</label>
+              <select class="control" id="especie" name="especie" required>
+                <option value="">Seleccione una opción</option>
+                <option value="perro">Perro</option>
+                <option value="gato">Gato</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="formulario__fila">
+            <div class="campo">
+              <label class="campo__etiqueta campo__etiqueta--requerido" for="urgencia">Urgencia</label>
+              <select class="control" id="urgencia" name="urgencia" required>
+                <option value="alta">Alta</option>
+                <option value="media" selected>Media</option>
+                <option value="baja">Baja</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="ubicacion">Lugar del rescate</label>
+              <input class="control" type="text" id="ubicacion" name="ubicacion" placeholder="Barrio, calle o referencia" aria-describedby="ayuda-ubicacion">
+              <span class="campo__ayuda" id="ayuda-ubicacion">Mientras más detalle, más fácil llegar.</span>
+            </div>
+          </div>
+
+          <div class="formulario__fila">
+            <div class="campo">
+              <label class="campo__etiqueta" for="telefono">Teléfono de contacto</label>
+              <input class="control" type="tel" id="telefono" name="telefono" value="09912" aria-invalid="true" aria-describedby="error-telefono">
+              <span class="campo__error" id="error-telefono">El número debe tener 10 dígitos.</span>
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="codigo">Código del caso</label>
+              <input class="control" type="text" id="codigo" name="codigo" value="Se genera al guardar" disabled>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="descripcion">Descripción</label>
+            <textarea class="control" id="descripcion" name="descripcion" placeholder="Estado en el que se encontró al animal..."></textarea>
+          </div>
+
+          <div class="formulario__acciones">
+            <button type="submit" class="btn btn--primario">Guardar rescate</button>
+            <button type="reset" class="btn btn--secundario btn--contorno">Limpiar</button>
+          </div>
+        </form>
       </section>
 
     </div>
