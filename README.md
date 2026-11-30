@@ -149,3 +149,4 @@ Se trabajó con Git Flow:
 ---
 
 Autor: Jasef Nicolas Meza Cevallos
+Ultima revision: 30/11/2026
