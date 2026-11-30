@@ -627,3 +627,102 @@ select.control {
 .card--urgente  { border-left: 6px solid var(--color-error); }
 .card--atencion { border-left: 6px solid var(--color-advertencia); }
 .card--estable  { border-left: 6px solid var(--color-exito); }
+
+
+/* ---------------------------------------------------------
+   7. BADGES (ETIQUETAS DE URGENCIA Y ESTADO)
+   El puntito de color sale del ::before, no hace falta
+   poner nada extra en el HTML.
+   --------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  padding: var(--espacio-1) var(--espacio-3);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-texto);
+  background-color: var(--color-deshabilitado);
+  border-radius: var(--radio-pill);
+}
+
+.badge::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Sin el puntito, por si se quiere una etiqueta más simple */
+.badge--simple::before {
+  display: none;
+}
+
+/* Urgencia del caso */
+.badge--alta {
+  background-color: var(--color-error-claro);
+  color: var(--color-error);
+}
+
+.badge--media {
+  background-color: var(--color-advertencia-claro);
+  color: var(--color-advertencia-texto);
+}
+
+.badge--baja {
+  background-color: var(--color-exito-claro);
+  color: var(--color-exito);
+}
+
+/* Estado del animal */
+.badge--rescatado {
+  background-color: var(--color-primario-claro);
+  color: var(--color-primario);
+}
+
+.badge--tratamiento {
+  background-color: var(--color-secundario-claro);
+  color: var(--color-secundario);
+}
+
+.badge--adopcion {
+  background-color: var(--color-primario);
+  color: #fff;
+}
+
+.badge--adoptado {
+  background-color: var(--color-exito);
+  color: #fff;
+}
+
+/* Lista de casos de ejemplo en la demo */
+.lista-casos {
+  display: grid;
+  gap: var(--espacio-2);
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-casos li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3) var(--espacio-4);
+  background-color: var(--color-superficie);
+  border-radius: var(--radio-sm);
+  box-shadow: var(--sombra-sm);
+}
+
+/* Filas alternadas con un fondo distinto */
+.lista-casos li:nth-child(even) {
+  background-color: var(--color-fondo);
+}
