@@ -726,3 +726,77 @@ select.control {
 .lista-casos li:nth-child(even) {
   background-color: var(--color-fondo);
 }
+
+
+/* ---------------------------------------------------------
+   8. RESPONSIVE Y ACCESIBILIDAD
+   --------------------------------------------------------- */
+
+/* Celulares */
+@media (max-width: 600px) {
+  h1 { font-size: var(--texto-xl); }
+  h2 { font-size: var(--texto-lg); }
+
+  .contenedor {
+    padding: 0 var(--espacio-4);
+  }
+
+  .encabezado {
+    padding: var(--espacio-6) 0 var(--espacio-5);
+  }
+
+  .formulario {
+    padding: var(--espacio-4);
+  }
+
+  /* El formulario pasa a una sola columna */
+  .formulario__fila {
+    grid-template-columns: 1fr;
+  }
+
+  /* Botones del formulario a todo el ancho para tocarlos fácil */
+  .formulario__acciones .btn {
+    flex: 1 1 100%;
+  }
+
+  .card__pie .btn {
+    flex: 1;
+  }
+}
+
+/* Tablets */
+@media (min-width: 601px) and (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* El borde de foco solo se muestra al navegar con teclado,
+   con el mouse no aparece (en navegadores que lo soportan) */
+.btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Si el usuario pidió menos animaciones en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* Modo de alto contraste de Windows: los fondos se pierden,
+   así que se agrega un borde para que los badges se sigan viendo */
+@media (forced-colors: active) {
+  .badge,
+  .btn {
+    border: 1px solid CanvasText;
+  }
+}
