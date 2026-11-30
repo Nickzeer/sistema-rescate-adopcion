@@ -1,26 +1,5 @@
-/* =========================================================
-   UI Kit - Sistema de Rescate y Adopción de Animales
-   Hoja de estilos principal (CSS3 puro, sin frameworks)
-   ---------------------------------------------------------
-   Índice:
-     1. Variables (design system)
-     2. Reset y estilos base
-     3. Utilidades y layout de la página demo
-     4. Botones
-     5. Formularios
-     6. Tarjetas (cards)
-     7. Badges de urgencia y estado
-     8. Responsive y accesibilidad
-   ========================================================= */
-
-
-/* ---------------------------------------------------------
-   1. VARIABLES
-   Todo el kit toma los colores, tamaños y sombras de aquí,
-   así si cambia la línea gráfica solo se edita esta parte.
-   --------------------------------------------------------- */
+/* ===== Variables ===== */
 :root {
-  /* Paleta corporativa */
   --color-primario: #1d6f63;
   --color-primario-oscuro: #14534a;
   --color-primario-claro: #e3f2ef;
@@ -40,7 +19,6 @@
   --color-advertencia-texto: #7a4f00;
   --color-advertencia-claro: #fff4d6;
 
-  /* Neutros */
   --color-texto: #1f2933;
   --color-texto-suave: #52606d;
   --color-borde: #cbd2d9;
@@ -49,7 +27,6 @@
   --color-superficie: #ffffff;
   --color-deshabilitado: #e4e7eb;
 
-  /* Tipografía */
   --fuente-base: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   --fuente-codigo: Consolas, "Courier New", monospace;
   --texto-xs: 0.75rem;
@@ -59,7 +36,6 @@
   --texto-xl: 1.75rem;
   --texto-2xl: 2.25rem;
 
-  /* Espaciados (múltiplos de 4px) */
   --espacio-1: 0.25rem;
   --espacio-2: 0.5rem;
   --espacio-3: 0.75rem;
@@ -68,7 +44,6 @@
   --espacio-6: 2rem;
   --espacio-7: 3rem;
 
-  /* Bordes, sombras y transiciones */
   --radio-sm: 6px;
   --radio-md: 10px;
   --radio-lg: 16px;
@@ -82,11 +57,7 @@
 }
 
 
-/* ---------------------------------------------------------
-   2. RESET Y ESTILOS BASE
-   --------------------------------------------------------- */
-
-/* El padding y el borde quedan dentro del ancho del elemento */
+/* ===== Base ===== */
 *,
 *::before,
 *::after {
@@ -144,9 +115,7 @@ code {
 }
 
 
-/* ---------------------------------------------------------
-   3. UTILIDADES Y LAYOUT DE LA PÁGINA DEMO
-   --------------------------------------------------------- */
+/* ===== Layout de la demo ===== */
 .contenedor {
   width: 100%;
   max-width: 1100px;
@@ -154,7 +123,6 @@ code {
   padding: 0 var(--espacio-5);
 }
 
-/* Enlace para saltar al contenido (solo aparece con el teclado) */
 .salto-contenido {
   position: absolute;
   left: var(--espacio-4);
@@ -171,7 +139,6 @@ code {
   color: #fff;
 }
 
-/* Oculta texto visualmente pero lo deja para lectores de pantalla */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -188,7 +155,6 @@ code {
   color: var(--color-texto-suave);
 }
 
-/* Cabecera */
 .encabezado {
   background-color: var(--color-primario);
   color: #fff;
@@ -225,7 +191,6 @@ code {
   color: #fff;
 }
 
-/* Secciones de la demo */
 .seccion {
   padding: var(--espacio-6) 0;
   border-bottom: 1px solid var(--color-borde);
@@ -248,7 +213,6 @@ code {
   color: var(--color-texto-suave);
 }
 
-/* Fila de elementos que se acomodan solos */
 .fila {
   display: flex;
   flex-wrap: wrap;
@@ -256,14 +220,12 @@ code {
   gap: var(--espacio-3);
 }
 
-/* Grilla que se adapta sola al ancho disponible */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: var(--espacio-5);
 }
 
-/* Muestras de la paleta de colores */
 .muestra {
   border-radius: var(--radio-md);
   overflow: hidden;
@@ -298,17 +260,13 @@ code {
 }
 
 
-/* ---------------------------------------------------------
-   4. BOTONES
-   .btn tiene lo común y los modificadores (.btn--primario,
-   .btn--secundario, .btn--peligro) solo cambian los colores.
-   --------------------------------------------------------- */
+/* ===== Botones ===== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--espacio-2);
-  min-height: 44px; /* tamaño mínimo cómodo para tocar en el celular */
+  min-height: 44px;
   padding: var(--espacio-2) var(--espacio-5);
   font-family: inherit;
   font-size: var(--texto-sm);
@@ -335,7 +293,6 @@ code {
   transform: translateY(1px);
 }
 
-/* Primario: la acción principal de la pantalla */
 .btn--primario {
   background-color: var(--color-primario);
   color: #fff;
@@ -346,7 +303,6 @@ code {
   color: #fff;
 }
 
-/* Secundario: acciones de apoyo */
 .btn--secundario {
   background-color: var(--color-secundario);
   color: #fff;
@@ -361,7 +317,6 @@ code {
   outline-color: var(--color-secundario);
 }
 
-/* Peligro: eliminar, cancelar un rescate, etc. */
 .btn--peligro {
   background-color: var(--color-error);
   color: #fff;
@@ -376,7 +331,6 @@ code {
   outline-color: var(--color-error);
 }
 
-/* Variante con borde, sirve con cualquiera de los colores */
 .btn--contorno {
   background-color: transparent;
   border-color: currentColor;
@@ -390,7 +344,6 @@ code {
 .btn--secundario.btn--contorno:hover { background-color: var(--color-secundario-claro); color: var(--color-secundario-oscuro); }
 .btn--peligro.btn--contorno:hover    { background-color: var(--color-error-claro); color: var(--color-error-oscuro); }
 
-/* Tamaños */
 .btn--sm {
   min-height: 36px;
   padding: var(--espacio-1) var(--espacio-3);
@@ -401,7 +354,6 @@ code {
   width: 100%;
 }
 
-/* Deshabilitado (funciona con el atributo disabled o aria-disabled) */
 .btn:disabled,
 .btn[aria-disabled="true"] {
   background-color: var(--color-deshabilitado);
@@ -412,10 +364,7 @@ code {
 }
 
 
-/* ---------------------------------------------------------
-   5. FORMULARIOS
-   .control es la clase común para input, select y textarea.
-   --------------------------------------------------------- */
+/* ===== Formularios ===== */
 .formulario {
   display: grid;
   gap: var(--espacio-4);
@@ -426,7 +375,6 @@ code {
   box-shadow: var(--sombra-sm);
 }
 
-/* Dos columnas en pantallas grandes */
 .formulario__fila {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -451,7 +399,6 @@ code {
   font-weight: 600;
 }
 
-/* Asterisco automático en los campos obligatorios */
 .campo__etiqueta--requerido::after {
   content: " *";
   color: var(--color-error);
@@ -490,14 +437,12 @@ code {
   border-color: var(--color-texto-suave);
 }
 
-/* Efecto al recibir el foco */
 .control:focus {
   outline: none;
   border-color: var(--color-primario);
   box-shadow: var(--anillo-foco);
 }
 
-/* Estado de error: con la clase o con aria-invalid */
 .control--error,
 .control[aria-invalid="true"] {
   border-color: var(--color-error);
@@ -520,7 +465,6 @@ textarea.control {
   resize: vertical;
 }
 
-/* Select con flecha propia para que se vea igual en todos los navegadores */
 select.control {
   appearance: none;
   padding-right: var(--espacio-7);
@@ -531,10 +475,7 @@ select.control {
 }
 
 
-/* ---------------------------------------------------------
-   6. TARJETAS (CARDS)
-   Para mostrar la ficha de cada animal rescatado.
-   --------------------------------------------------------- */
+/* ===== Tarjetas ===== */
 .card {
   display: flex;
   flex-direction: column;
@@ -551,13 +492,11 @@ select.control {
   transform: translateY(-3px);
 }
 
-/* Si algo dentro de la tarjeta tiene el foco se resalta toda */
 .card:focus-within {
   border-color: var(--color-primario);
   box-shadow: var(--sombra-md), var(--anillo-foco);
 }
 
-/* Zona de la imagen (aquí va un ícono mientras no haya fotos) */
 .card__media {
   display: grid;
   place-items: center;
@@ -596,7 +535,6 @@ select.control {
   color: var(--color-texto-suave);
 }
 
-/* Lista de datos del animal (especie, edad, lugar...) */
 .card__datos {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -623,17 +561,12 @@ select.control {
   background-color: var(--color-fondo);
 }
 
-/* Borde de color a la izquierda según la urgencia del caso */
 .card--urgente  { border-left: 6px solid var(--color-error); }
 .card--atencion { border-left: 6px solid var(--color-advertencia); }
 .card--estable  { border-left: 6px solid var(--color-exito); }
 
 
-/* ---------------------------------------------------------
-   7. BADGES (ETIQUETAS DE URGENCIA Y ESTADO)
-   El puntito de color sale del ::before, no hace falta
-   poner nada extra en el HTML.
-   --------------------------------------------------------- */
+/* ===== Badges ===== */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -658,12 +591,10 @@ select.control {
   background-color: currentColor;
 }
 
-/* Sin el puntito, por si se quiere una etiqueta más simple */
 .badge--simple::before {
   display: none;
 }
 
-/* Urgencia del caso */
 .badge--alta {
   background-color: var(--color-error-claro);
   color: var(--color-error);
@@ -679,7 +610,6 @@ select.control {
   color: var(--color-exito);
 }
 
-/* Estado del animal */
 .badge--rescatado {
   background-color: var(--color-primario-claro);
   color: var(--color-primario);
@@ -700,7 +630,6 @@ select.control {
   color: #fff;
 }
 
-/* Lista de casos de ejemplo en la demo */
 .lista-casos {
   display: grid;
   gap: var(--espacio-2);
@@ -722,17 +651,12 @@ select.control {
   box-shadow: var(--sombra-sm);
 }
 
-/* Filas alternadas con un fondo distinto */
 .lista-casos li:nth-child(even) {
   background-color: var(--color-fondo);
 }
 
 
-/* ---------------------------------------------------------
-   8. RESPONSIVE Y ACCESIBILIDAD
-   --------------------------------------------------------- */
-
-/* Celulares */
+/* ===== Responsive y accesibilidad ===== */
 @media (max-width: 600px) {
   h1 { font-size: var(--texto-xl); }
   h2 { font-size: var(--texto-lg); }
@@ -749,12 +673,10 @@ select.control {
     padding: var(--espacio-4);
   }
 
-  /* El formulario pasa a una sola columna */
   .formulario__fila {
     grid-template-columns: 1fr;
   }
 
-  /* Botones del formulario a todo el ancho para tocarlos fácil */
   .formulario__acciones .btn {
     flex: 1 1 100%;
   }
@@ -764,20 +686,16 @@ select.control {
   }
 }
 
-/* Tablets */
 @media (min-width: 601px) and (max-width: 900px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* El borde de foco solo se muestra al navegar con teclado,
-   con el mouse no aparece (en navegadores que lo soportan) */
 .btn:focus:not(:focus-visible) {
   outline: none;
 }
 
-/* Si el usuario pidió menos animaciones en su sistema */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -792,8 +710,6 @@ select.control {
   }
 }
 
-/* Modo de alto contraste de Windows: los fondos se pierden,
-   así que se agrega un borde para que los badges se sigan viendo */
 @media (forced-colors: active) {
   .badge,
   .btn {
