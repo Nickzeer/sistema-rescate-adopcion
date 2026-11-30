@@ -145,3 +145,7 @@ Se trabajó con Git Flow:
 - `main` → versión estable
 - `develop` → integración
 - `feature/ui-kit` → desarrollo de este kit (fusionada en `develop`)
+
+---
+
+Autor: Jasef Nicolas Meza Cevallos
