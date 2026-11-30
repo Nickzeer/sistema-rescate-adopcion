@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UI Kit en CSS puro para el sistema de gestión de rescates y adopción de animales.">
+  <title>UI Kit | Sistema de Rescate y Adopción</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <!-- Cabecera -->
+  <header class="encabezado">
+    <div class="contenedor">
+      <h1>UI Kit · Rescate y Adopción</h1>
+      <p>Biblioteca de componentes hechos con CSS3 puro para mantener una misma línea gráfica en todo el sistema de gestión de rescates.</p>
+      <nav class="encabezado__nav" aria-label="Componentes">
+        <ul>
+          <li><a href="#colores">Colores</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="contenedor">
+
+      <!-- Paleta de colores -->
+      <section class="seccion" id="colores" aria-labelledby="titulo-colores">
+        <h2 id="titulo-colores">Paleta de colores</h2>
+        <p class="seccion__descripcion">Los colores están definidos como variables en <code>:root</code> y todos los componentes los usan.</p>
+
+        <div class="grid">
+          <div class="muestra muestra--primario">
+            <div class="muestra__color"></div>
+            <div class="muestra__info"><strong>Primario</strong><code>--color-primario</code></div>
+          </div>
+          <div class="muestra muestra--secundario">
+            <div class="muestra__color"></div>
+            <div class="muestra__info"><strong>Secundario</strong><code>--color-secundario</code></div>
+          </div>
+          <div class="muestra muestra--exito">
+            <div class="muestra__color"></div>
+            <div class="muestra__info"><strong>Éxito</strong><code>--color-exito</code></div>
+          </div>
+          <div class="muestra muestra--error">
+            <div class="muestra__color"></div>
+            <div class="muestra__info"><strong>Error</strong><code>--color-error</code></div>
+          </div>
+          <div class="muestra muestra--advertencia">
+            <div class="muestra__color"></div>
+            <div class="muestra__info"><strong>Advertencia</strong><code>--color-advertencia</code></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Sistema de Rescate y Adopción · UI Kit v1.0 · Hecho con HTML5 y CSS3</p>
+    </div>
+  </footer>
+
+</body>
+</html>

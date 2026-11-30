@@ -1,0 +1,298 @@
+/* =========================================================
+   UI Kit - Sistema de Rescate y Adopción de Animales
+   Hoja de estilos principal (CSS3 puro, sin frameworks)
+   ---------------------------------------------------------
+   Índice:
+     1. Variables (design system)
+     2. Reset y estilos base
+     3. Utilidades y layout de la página demo
+     4. Botones
+     5. Formularios
+     6. Tarjetas (cards)
+     7. Badges de urgencia y estado
+     8. Responsive y accesibilidad
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. VARIABLES
+   Todo el kit toma los colores, tamaños y sombras de aquí,
+   así si cambia la línea gráfica solo se edita esta parte.
+   --------------------------------------------------------- */
+:root {
+  /* Paleta corporativa */
+  --color-primario: #1d6f63;
+  --color-primario-oscuro: #14534a;
+  --color-primario-claro: #e3f2ef;
+
+  --color-secundario: #b5531c;
+  --color-secundario-oscuro: #8f4214;
+  --color-secundario-claro: #fdeee4;
+
+  --color-exito: #1f6f3f;
+  --color-exito-claro: #e4f4e8;
+
+  --color-error: #b42318;
+  --color-error-oscuro: #8f1c13;
+  --color-error-claro: #fde8e6;
+
+  --color-advertencia: #e0a100;
+  --color-advertencia-texto: #7a4f00;
+  --color-advertencia-claro: #fff4d6;
+
+  /* Neutros */
+  --color-texto: #1f2933;
+  --color-texto-suave: #52606d;
+  --color-borde: #cbd2d9;
+  --color-borde-fuerte: #9aa5b1;
+  --color-fondo: #f5f7f8;
+  --color-superficie: #ffffff;
+  --color-deshabilitado: #e4e7eb;
+
+  /* Tipografía */
+  --fuente-base: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fuente-codigo: Consolas, "Courier New", monospace;
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-base: 1rem;
+  --texto-lg: 1.25rem;
+  --texto-xl: 1.75rem;
+  --texto-2xl: 2.25rem;
+
+  /* Espaciados (múltiplos de 4px) */
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 0.75rem;
+  --espacio-4: 1rem;
+  --espacio-5: 1.5rem;
+  --espacio-6: 2rem;
+  --espacio-7: 3rem;
+
+  /* Bordes, sombras y transiciones */
+  --radio-sm: 6px;
+  --radio-md: 10px;
+  --radio-lg: 16px;
+  --radio-pill: 999px;
+
+  --sombra-sm: 0 1px 3px rgba(31, 41, 51, 0.12), 0 1px 2px rgba(31, 41, 51, 0.08);
+  --sombra-md: 0 6px 16px rgba(31, 41, 51, 0.12), 0 2px 4px rgba(31, 41, 51, 0.08);
+
+  --anillo-foco: 0 0 0 3px rgba(29, 111, 99, 0.35);
+  --transicion: 150ms ease-in-out;
+}
+
+
+/* ---------------------------------------------------------
+   2. RESET Y ESTILOS BASE
+   --------------------------------------------------------- */
+
+/* El padding y el borde quedan dentro del ancho del elemento */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-base);
+  font-size: var(--texto-base);
+  line-height: 1.5;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--espacio-3);
+  line-height: 1.2;
+}
+
+h1 { font-size: var(--texto-2xl); }
+h2 { font-size: var(--texto-xl); }
+h3 { font-size: var(--texto-lg); }
+
+p {
+  margin: 0 0 var(--espacio-4);
+}
+
+a {
+  color: var(--color-primario);
+}
+
+a:hover {
+  color: var(--color-primario-oscuro);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+code {
+  font-family: var(--fuente-codigo);
+  font-size: 0.9em;
+  background-color: var(--color-primario-claro);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+
+/* ---------------------------------------------------------
+   3. UTILIDADES Y LAYOUT DE LA PÁGINA DEMO
+   --------------------------------------------------------- */
+.contenedor {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--espacio-5);
+}
+
+/* Enlace para saltar al contenido (solo aparece con el teclado) */
+.salto-contenido {
+  position: absolute;
+  left: var(--espacio-4);
+  top: -100px;
+  z-index: 10;
+  padding: var(--espacio-2) var(--espacio-4);
+  background-color: var(--color-primario-oscuro);
+  color: #fff;
+  border-radius: var(--radio-sm);
+}
+
+.salto-contenido:focus {
+  top: var(--espacio-4);
+  color: #fff;
+}
+
+/* Oculta texto visualmente pero lo deja para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.texto-suave {
+  color: var(--color-texto-suave);
+}
+
+/* Cabecera */
+.encabezado {
+  background-color: var(--color-primario);
+  color: #fff;
+  padding: var(--espacio-7) 0 var(--espacio-6);
+}
+
+.encabezado p {
+  max-width: 60ch;
+  opacity: 0.92;
+}
+
+.encabezado__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  margin: var(--espacio-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.encabezado__nav a {
+  display: inline-block;
+  padding: var(--espacio-2) var(--espacio-4);
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radio-pill);
+  transition: background-color var(--transicion);
+}
+
+.encabezado__nav a:hover,
+.encabezado__nav a:focus {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* Secciones de la demo */
+.seccion {
+  padding: var(--espacio-6) 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.seccion:last-of-type {
+  border-bottom: none;
+}
+
+.seccion__descripcion {
+  max-width: 70ch;
+  color: var(--color-texto-suave);
+}
+
+.subtitulo {
+  margin-top: var(--espacio-5);
+  font-size: var(--texto-base);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-texto-suave);
+}
+
+/* Fila de elementos que se acomodan solos */
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+/* Grilla que se adapta sola al ancho disponible */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--espacio-5);
+}
+
+/* Muestras de la paleta de colores */
+.muestra {
+  border-radius: var(--radio-md);
+  overflow: hidden;
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-sm);
+}
+
+.muestra__color {
+  height: 72px;
+}
+
+.muestra__info {
+  padding: var(--espacio-3);
+  font-size: var(--texto-sm);
+}
+
+.muestra__info strong {
+  display: block;
+}
+
+.muestra--primario .muestra__color    { background-color: var(--color-primario); }
+.muestra--secundario .muestra__color  { background-color: var(--color-secundario); }
+.muestra--exito .muestra__color       { background-color: var(--color-exito); }
+.muestra--error .muestra__color       { background-color: var(--color-error); }
+.muestra--advertencia .muestra__color { background-color: var(--color-advertencia); }
+
+.pie {
+  padding: var(--espacio-6) 0;
+  text-align: center;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
