@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulario para reportar un animal que necesita rescate.">
+  <title>Reportar rescate | Sistema de Rescate y Adopción</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <!-- Navegación principal -->
+  <header class="nav-principal">
+    <div class="contenedor nav-principal__contenido">
+      <a class="nav-principal__marca" href="dashboard.html">
+        <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="15" cy="28" rx="6" ry="8"/><ellipse cx="49" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="5.5" ry="7.5"/><ellipse cx="40" cy="15" rx="5.5" ry="7.5"/></svg>
+        Rescate Animal
+      </a>
+      <nav aria-label="Principal">
+        <ul class="nav-principal__menu">
+          <li><a class="nav-principal__enlace" href="dashboard.html">Dashboard</a></li>
+          <li><a class="nav-principal__enlace" href="reportar.html" aria-current="page">Reportar</a></li>
+          <li><a class="nav-principal__enlace" href="rescates.html">Rescates</a></li>
+          <li><a class="nav-principal__enlace" href="index.html">UI Kit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="pagina">
+    <div class="contenedor">
+
+      <div class="pagina__cabecera">
+        <div>
+          <h1>Reportar un rescate</h1>
+          <p>Cuéntanos dónde está el animal y en qué estado se encuentra. Un voluntario recibirá el aviso.</p>
+        </div>
+      </div>
+
+      <div class="disposicion">
+
+        <!-- Formulario -->
+        <form class="formulario formulario--ancho" action="#" method="post">
+
+          <fieldset class="formulario__seccion">
+            <legend>Datos del animal</legend>
+            <div class="formulario__fila formulario__fila--3">
+              <div class="campo">
+                <label class="campo__etiqueta campo__etiqueta--requerido" for="especie">Especie</label>
+                <select class="control" id="especie" name="especie" required>
+                  <option value="">Seleccione</option>
+                  <option value="perro">Perro</option>
+                  <option value="gato">Gato</option>
+                  <option value="fauna">Fauna silvestre</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label class="campo__etiqueta" for="nombre">Nombre (si lo tiene)</label>
+                <input class="control" type="text" id="nombre" name="nombre" placeholder="Ej. Luna">
+              </div>
+              <div class="campo">
+                <label class="campo__etiqueta" for="edad">Edad aproximada</label>
+                <select class="control" id="edad" name="edad">
+                  <option value="">No sé</option>
+                  <option value="cachorro">Cachorro</option>
+                  <option value="joven">Joven</option>
+                  <option value="adulto">Adulto</option>
+                  <option value="mayor">Mayor</option>
+                </select>
+              </div>
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta campo__etiqueta--requerido" for="condicion">Condición en la que se encuentra</label>
+              <select class="control" id="condicion" name="condicion" required>
+                <option value="">Seleccione</option>
+                <option value="herido">Herido o con fractura</option>
+                <option value="enfermo">Enfermo o desnutrido</option>
+                <option value="abandonado">Abandonado, sin heridas visibles</option>
+                <option value="atrapado">Atrapado o en peligro</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset class="formulario__seccion">
+            <legend>Nivel de urgencia</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="urgencia" value="alta" required> Alta</label>
+              <label class="opcion"><input type="radio" name="urgencia" value="media" checked> Media</label>
+              <label class="opcion"><input type="radio" name="urgencia" value="baja"> Baja</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="formulario__seccion">
+            <legend>Ubicación</legend>
+            <div class="formulario__fila">
+              <div class="campo">
+                <label class="campo__etiqueta campo__etiqueta--requerido" for="direccion">Dirección o sector</label>
+                <input class="control" type="text" id="direccion" name="direccion" placeholder="Ej. Av. Universitaria y calle 5" required>
+              </div>
+              <div class="campo">
+                <label class="campo__etiqueta" for="fecha">Fecha y hora en que lo vio</label>
+                <input class="control" type="datetime-local" id="fecha" name="fecha">
+              </div>
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="referencia">Referencia</label>
+              <input class="control" type="text" id="referencia" name="referencia" placeholder="Frente a la tienda, junto al parque..." aria-describedby="ayuda-referencia">
+              <span class="campo__ayuda" id="ayuda-referencia">Mientras más detalle, más fácil llegar.</span>
+            </div>
+          </fieldset>
+
+          <fieldset class="formulario__seccion">
+            <legend>Datos de contacto</legend>
+            <div class="formulario__fila formulario__fila--3">
+              <div class="campo">
+                <label class="campo__etiqueta campo__etiqueta--requerido" for="reportante">Su nombre</label>
+                <input class="control" type="text" id="reportante" name="reportante" autocomplete="name" required>
+              </div>
+              <div class="campo">
+                <label class="campo__etiqueta campo__etiqueta--requerido" for="telefono">Teléfono</label>
+                <input class="control" type="tel" id="telefono" name="telefono" autocomplete="tel" placeholder="09XXXXXXXX" required>
+              </div>
+              <div class="campo">
+                <label class="campo__etiqueta" for="correo">Correo</label>
+                <input class="control" type="email" id="correo" name="correo" autocomplete="email">
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="descripcion">Descripción</label>
+            <textarea class="control" id="descripcion" name="descripcion" placeholder="¿Qué le pasa al animal? ¿Está solo, se deja tocar?"></textarea>
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="foto">Foto del animal</label>
+            <input class="control control--archivo" type="file" id="foto" name="foto" accept="image/*" aria-describedby="ayuda-foto">
+            <span class="campo__ayuda" id="ayuda-foto">Opcional. JPG o PNG de hasta 5 MB.</span>
+          </div>
+
+          <div class="formulario__acciones">
+            <button type="submit" class="btn btn--primario">Enviar reporte</button>
+            <button type="reset" class="btn btn--secundario btn--contorno">Limpiar</button>
+          </div>
+        </form>
+
+        <!-- Columna de ayuda -->
+        <aside class="disposicion__lateral" aria-label="Ayuda">
+          <div class="aviso" role="note">
+            <p><strong>¿El animal está en peligro inmediato?</strong></p>
+            <p>Llame a la línea de emergencias del refugio: <a href="tel:0999999999">099 999 9999</a></p>
+          </div>
+
+          <section class="panel" aria-labelledby="titulo-pasos">
+            <h2 class="panel__titulo" id="titulo-pasos">¿Qué pasa después?</h2>
+            <ol class="pasos">
+              <li><span><strong>Se crea el caso</strong>El sistema le asigna un código como #R-0151.</span></li>
+              <li><span><strong>Avisamos al equipo</strong>Los voluntarios de turno reciben la notificación.</span></li>
+              <li><span><strong>Rescate y atención</strong>El caso pasa a tratamiento con un veterinario.</span></li>
+              <li><span><strong>Adopción</strong>Cuando se recupera, se publica para adopción.</span></li>
+            </ol>
+          </section>
+
+          <section class="panel" aria-labelledby="titulo-leyenda">
+            <h2 class="panel__titulo" id="titulo-leyenda">¿Qué urgencia elegir?</h2>
+            <dl class="leyenda">
+              <dt><span class="badge badge--alta">Alta</span></dt>
+              <dd>Heridas graves, sangrado o en peligro en la vía.</dd>
+              <dt><span class="badge badge--media">Media</span></dt>
+              <dd>Enfermo, muy delgado o con crías.</dd>
+              <dt><span class="badge badge--baja">Baja</span></dt>
+              <dd>Sano pero sin hogar.</dd>
+            </dl>
+          </section>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie pie--app">
+    <div class="contenedor">
+      <p>Sistema de Rescate y Adopción · Hecho con HTML5 y CSS3 (Flexbox, Grid y Media Queries)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
