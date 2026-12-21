@@ -138,6 +138,26 @@ Borde lateral según urgencia: `.card--urgente` (rojo), `.card--atencion` (amari
 - Se respeta `prefers-reduced-motion` (sin animaciones si el usuario lo pidió).
 - Las tarjetas usan una grilla que se acomoda sola; el formulario pasa a una columna en pantallas de menos de 600px.
 
+## Páginas del sistema (layout responsivo)
+
+El UI Kit se integró en las tres páginas principales del sistema. Las tres enlazan `style.css` y tienen la metaetiqueta `viewport`.
+
+| Página | Contenido | Técnica de layout |
+|---|---|---|
+| `dashboard.html` | Indicadores, casos urgentes, actividad reciente, casos por especie y voluntarios | Grid de 4 columnas para indicadores y `grid-template-areas` para contenido + columna lateral |
+| `reportar.html` | Formulario de reporte con columna de ayuda | Grid de 2 columnas (formulario y ayuda), filas de 2 y 3 campos |
+| `rescates.html` | Filtros, listado de casos en tarjetas y paginación | Grid para filtros y tarjetas, Flexbox para resultados y paginación |
+
+La barra de navegación usa Flexbox y marca la página actual con `aria-current="page"`.
+
+### Puntos de quiebre (media queries)
+
+| Ancho | Comportamiento |
+|---|---|
+| Más de 900px (escritorio) | Contenido + columna lateral, 4 indicadores en fila, 3 tarjetas por fila |
+| 601px – 900px (tablet) | Una sola columna principal, 2 indicadores y 2 tarjetas por fila, la ayuda del formulario pasa abajo |
+| Hasta 600px (celular) | Todo en una columna, menú de navegación debajo del logo, botones a todo el ancho |
+
 ### Ramas
 
 Se trabajó con Git Flow:
@@ -145,8 +165,9 @@ Se trabajó con Git Flow:
 - `main` → versión estable
 - `develop` → integración
 - `feature/ui-kit` → desarrollo de este kit (fusionada en `develop`)
+- `feature/responsive-layout` → integración del kit en las páginas y diseño responsivo
 
 ---
 
 Autor: Jasef Nicolas Meza Cevallos
-Ultima revision: 30/11/2026
+Ultima revision: 02/12/2026
