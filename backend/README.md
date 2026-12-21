@@ -32,7 +32,9 @@ Las credenciales van en el archivo `.env`, que está en `.gitignore` y **no se s
 | `DB_USER` | Sí | Usuario de PostgreSQL | `postgres` |
 | `DB_PASSWORD` | Sí | Clave de ese usuario | la que se puso al instalar PostgreSQL |
 | `API_KEY` | Sí | Clave del personal del refugio | una cadena larga y difícil de adivinar |
-| `CORS_ORIGIN` | No | Origen permitido para el frontend | `http://localhost:5500` |
+| `CORS_ORIGIN` | No | Origen permitido para el frontend; varios separados por coma | `http://localhost:4200` |
+| `DATABASE_URL` | En la nube | Conexión completa a PostgreSQL. Si existe, reemplaza a las variables `DB_*` | `postgresql://usuario:clave@servidor/base` |
+| `TRUST_PROXY` | En la nube | Cantidad de proxies delante del servidor, para reconocer la IP del visitante | `3` |
 
 Si falta una variable obligatoria, el servidor no arranca e indica cuál es.
 
@@ -131,7 +133,25 @@ npx newman run pruebas/API_Rescate.postman_collection.json --env-var "apiKey=SU_
 - Cabeceras HTTP seguras (`helmet`), CORS limitado a un origen y límite de 300 peticiones cada 15 minutos.
 - Los errores internos se registran en la consola y no se muestran al cliente.
 
+## Despliegue en la nube
+
+| Parte | Servicio |
+|---|---|
+| Base de datos | Neon (PostgreSQL) |
+| API REST | Render (Web Service) |
+| Frontend | Vercel (repositorio aparte) |
+
+Configuración del servicio en Render:
+
+| Campo | Valor |
+|---|---|
+| Root Directory | `backend` |
+| Build Command | `npm install && npm run db:init` |
+| Start Command | `npm start` |
+| Variables | `DATABASE_URL`, `API_KEY`, `CORS_ORIGIN`, `TRUST_PROXY=3` |
+
+`npm run db:init` crea las tablas la primera vez y no toca los datos si ya existen, por eso puede ejecutarse en cada despliegue.
+
 ## Pendiente
 
-- Conectar las páginas HTML con la API.
-- Subida de la foto del animal, que sí aparece en `reportar.html`.
+- Subida de la foto del animal.

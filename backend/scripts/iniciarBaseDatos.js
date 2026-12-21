@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { Client } = require('pg');
-const { db } = require('../src/config/env');
+const { db, enNube } = require('../src/config/env');
 
 const leer = (archivo) => fs.readFileSync(path.join(__dirname, '..', 'db', archivo), 'utf8');
 
@@ -23,7 +23,8 @@ async function crearBaseSiNoExiste() {
 }
 
 async function main() {
-  await crearBaseSiNoExiste();
+  // En la nube la base ya viene creada por el proveedor
+  if (!enNube) await crearBaseSiNoExiste();
 
   const cliente = new Client(db);
   await cliente.connect();
