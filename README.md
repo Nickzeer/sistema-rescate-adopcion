@@ -4,6 +4,8 @@ Sistema de gestión de rescates y adopción de animales.
 
 **Backend:** la API REST (Node.js, Express y PostgreSQL) está en la carpeta [`backend/`](backend/README.md), con su guía de instalación y las variables de entorno.
 
+**Frontend:** la SPA en Angular está en el repositorio [`rescate-frontend`](https://github.com/Nickzeer/rescate-frontend).
+
 ## UI Kit (CSS3 puro)
 
 Biblioteca de componentes reutilizables para mantener la misma línea gráfica en todas las pantallas del sistema. No usa frameworks (nada de Bootstrap ni Tailwind), todo está hecho con CSS3.
