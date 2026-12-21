@@ -1,0 +1,615 @@
+{
+  "info": {
+    "name": "API Rescate Animal",
+    "description": "Pruebas de la API REST del Sistema de Control de Rescate. Antes de ejecutar, escribir en la variable apiKey la misma clave del archivo .env.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    },
+    {
+      "key": "casoId",
+      "value": ""
+    },
+    {
+      "key": "responsableId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Estado del servidor",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/salud",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "salud"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+              "pm.test('Base de datos conectada', () => pm.expect(pm.response.json().baseDatos).to.eql('conectada'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Responsables",
+      "item": [
+        {
+          "name": "Crear responsable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/responsables",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "responsables"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pedro Mora\",\n  \"rol\": \"voluntario\",\n  \"telefono\": \"0990000010\",\n  \"correo\": \"pedro.mora@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('responsableId', pm.response.json().datos.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar responsables",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/responsables",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "responsables"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Obtener responsable",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/responsables/{{responsableId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "responsables",
+                "{{responsableId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Actualizar responsable",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/responsables/{{responsableId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "responsables",
+                "{{responsableId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pedro Mora\",\n  \"rol\": \"veterinario\",\n  \"telefono\": \"0990000010\",\n  \"correo\": \"pedro.mora@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Cambió el rol', () => pm.expect(pm.response.json().datos.rol).to.eql('veterinario'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Casos de rescate",
+      "item": [
+        {
+          "name": "Crear caso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/casos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "casos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"especie\": \"perro\",\n  \"nombre\": \"Toby\",\n  \"edad\": \"joven\",\n  \"condicion\": \"herido\",\n  \"urgencia\": \"alta\",\n  \"direccion\": \"Av. Manabí y calle Córdova\",\n  \"referencia\": \"Frente a la farmacia\",\n  \"fecha\": \"2026-12-21T08:30\",\n  \"descripcion\": \"Tiene una pata lastimada, se deja tocar.\",\n  \"reportante\": \"Ana Mendoza\",\n  \"telefono\": \"0991234567\",\n  \"correo\": \"ana.mendoza@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('casoId', pm.response.json().datos.id);",
+                  "pm.test('Empieza como rescatado', () => pm.expect(pm.response.json().datos.estado).to.eql('rescatado'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar casos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/casos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "casos"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve una lista con paginación', () => { pm.expect(pm.response.json().datos).to.be.an('array'); pm.expect(pm.response.json().paginacion.total).to.be.above(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtrar casos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/casos?especie=perro&estado=rescatado&orden=urgencia",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "casos"
+              ],
+              "query": [
+                {
+                  "key": "especie",
+                  "value": "perro"
+                },
+                {
+                  "key": "estado",
+                  "value": "rescatado"
+                },
+                {
+                  "key": "orden",
+                  "value": "urgencia"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Solo hay perros', () => pm.response.json().datos.forEach((c) => pm.expect(c.especie).to.eql('perro')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Obtener caso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/casos/{{casoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "casos",
+                "{{casoId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('No muestra datos de contacto al público', () => pm.expect(pm.response.json().datos).to.not.have.any.keys('telefono', 'correo', 'reportante'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Actualizar caso",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/casos/{{casoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "casos",
+                "{{casoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"especie\": \"perro\",\n  \"nombre\": \"Toby\",\n  \"edad\": \"joven\",\n  \"condicion\": \"herido\",\n  \"urgencia\": \"media\",\n  \"direccion\": \"Av. Manabí y calle Córdova\",\n  \"referencia\": \"Frente a la farmacia\",\n  \"fecha\": \"2026-12-21T08:30\",\n  \"descripcion\": \"Tiene una pata lastimada, se deja tocar.\",\n  \"reportante\": \"Ana Mendoza\",\n  \"telefono\": \"0991234567\",\n  \"correo\": \"ana.mendoza@example.com\",\n  \"estado\": \"tratamiento\",\n  \"responsable_id\": {{responsableId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pasó a tratamiento', () => pm.expect(pm.response.json().datos.estado).to.eql('tratamiento'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Historial del caso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/casos/{{casoId}}/historial",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "casos",
+                "{{casoId}}",
+                "historial"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Registró los dos estados', () => pm.expect(pm.response.json().datos).to.have.lengthOf(2));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Validaciones y seguridad",
+      "item": [
+        {
+          "name": "Crear caso con datos incompletos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/casos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "casos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"especie\": \"perro\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eliminar sin clave",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/casos/{{casoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "casos",
+                "{{casoId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Eliminación",
+      "item": [
+        {
+          "name": "Eliminar caso",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/casos/{{casoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "casos",
+                "{{casoId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Comprobar que ya no existe",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/casos/{{casoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "casos",
+                "{{casoId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eliminar responsable",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/responsables/{{responsableId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "responsables",
+                "{{responsableId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
