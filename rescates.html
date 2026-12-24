@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Listado de casos de rescate registrados en el sistema.">
+  <title>Rescates | Sistema de Rescate y Adopción</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <!-- Navegación principal -->
+  <header class="nav-principal">
+    <div class="contenedor nav-principal__contenido">
+      <a class="nav-principal__marca" href="dashboard.html">
+        <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="15" cy="28" rx="6" ry="8"/><ellipse cx="49" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="5.5" ry="7.5"/><ellipse cx="40" cy="15" rx="5.5" ry="7.5"/></svg>
+        Rescate Animal
+      </a>
+      <nav aria-label="Principal">
+        <ul class="nav-principal__menu">
+          <li><a class="nav-principal__enlace" href="dashboard.html">Dashboard</a></li>
+          <li><a class="nav-principal__enlace" href="reportar.html">Reportar</a></li>
+          <li><a class="nav-principal__enlace" href="rescates.html" aria-current="page">Rescates</a></li>
+          <li><a class="nav-principal__enlace" href="index.html">UI Kit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="pagina">
+    <div class="contenedor">
+
+      <div class="pagina__cabecera">
+        <div>
+          <h1>Rescates registrados</h1>
+          <p>Consulte el estado de cada caso y filtre por especie, estado o urgencia.</p>
+        </div>
+        <div class="pagina__acciones">
+          <a href="reportar.html" class="btn btn--primario">Nuevo reporte</a>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <form class="panel filtros" action="#" method="get" role="search" aria-label="Filtrar casos">
+        <div class="campo filtros__busqueda">
+          <label class="campo__etiqueta" for="buscar">Buscar</label>
+          <input class="control" type="search" id="buscar" name="buscar" placeholder="Nombre, código o lugar">
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="f-especie">Especie</label>
+          <select class="control" id="f-especie" name="especie">
+            <option value="">Todas</option>
+            <option value="perro">Perro</option>
+            <option value="gato">Gato</option>
+            <option value="fauna">Fauna silvestre</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="f-estado">Estado</label>
+          <select class="control" id="f-estado" name="estado">
+            <option value="">Todos</option>
+            <option value="rescatado">Rescatado</option>
+            <option value="tratamiento">En tratamiento</option>
+            <option value="adopcion">En adopción</option>
+            <option value="adoptado">Adoptado</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="f-urgencia">Urgencia</label>
+          <select class="control" id="f-urgencia" name="urgencia">
+            <option value="">Todas</option>
+            <option value="alta">Alta</option>
+            <option value="media">Media</option>
+            <option value="baja">Baja</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primario filtros__boton">Filtrar</button>
+      </form>
+
+      <div class="resultados">
+        <p>Mostrando <strong>6</strong> de <strong>24</strong> casos</p>
+        <div class="campo">
+          <label class="campo__etiqueta" for="orden">Ordenar por</label>
+          <select class="control" id="orden" name="orden">
+            <option>Más recientes</option>
+            <option>Mayor urgencia</option>
+            <option>Nombre</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Listado de casos -->
+      <section aria-label="Casos de rescate">
+        <div class="grid grid--casos">
+          <article class="card card--urgente">
+            <div class="card__media" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="15" cy="28" rx="6" ry="8"/><ellipse cx="49" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="5.5" ry="7.5"/><ellipse cx="40" cy="15" rx="5.5" ry="7.5"/></svg>
+            </div>
+            <div class="card__cuerpo">
+              <div class="card__etiquetas">
+                <span class="badge badge--alta">Urgencia alta</span>
+                <span class="badge badge--tratamiento">En tratamiento</span>
+              </div>
+              <h3 class="card__titulo">Luna</h3>
+              <p class="card__subtitulo">Perra mestiza · Caso #R-0142</p>
+              <dl class="card__datos">
+                <dt>Edad aprox.</dt><dd>2 años</dd>
+                <dt>Lugar</dt><dd>Av. Universitaria</dd>
+                <dt>Rescate</dt><dd>24/11/2026</dd>
+              </dl>
+            </div>
+            <div class="card__pie">
+              <a href="#" class="btn btn--primario btn--sm">Ver ficha</a>
+              <button type="button" class="btn btn--primario btn--contorno btn--sm">Actualizar estado</button>
+            </div>
+          </article>
+
+          <article class="card card--urgente">
+            <div class="card__media card__media--gato" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="15" cy="28" rx="6" ry="8"/><ellipse cx="49" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="5.5" ry="7.5"/><ellipse cx="40" cy="15" rx="5.5" ry="7.5"/></svg>
+            </div>
+            <div class="card__cuerpo">
+              <div class="card__etiquetas">
+                <span class="badge badge--alta">Urgencia alta</span>
+                <span class="badge badge--rescatado">Rescatado</span>
+              </div>
+              <h3 class="card__titulo">Kiara</h3>
+              <p class="card__subtitulo">Gata siamesa · Caso #R-0150</p>
+              <dl class="card__datos">
+                <dt>Edad aprox.</dt><dd>1 año</dd>
+                <dt>Lugar</dt><dd>Barrio Los Tamarindos</dd>
+                <dt>Rescate</dt><dd>01/12/2026</dd>
+              </dl>
+            </div>
+            <div class="card__pie">
+              <a href="#" class="btn btn--primario btn--sm">Ver ficha</a>
+              <button type="button" class="btn btn--secundario btn--sm">Asignar voluntario</button>
+            </div>
+          </article>
+
+          <article class="card card--atencion">
+            <div class="card__media card__media--otro" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="15" cy="28" rx="6" ry="8"/><ellipse cx="49" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="5.5" ry="7.5"/><ellipse cx="40" cy="15" rx="5.5" ry="7.5"/></svg>
+            </div>
+            <div class="card__cuerpo">
+              <div class="card__etiquetas">
+                <span class="badge badge--media">Urgencia media</span>
+                <span class="badge badge--tratamiento">En tratamiento</span>
+              </div>
+              <h3 class="card__titulo">Lechuza sin nombre</h3>
+              <p class="card__subtitulo">Fauna silvestre · Caso #R-0149</p>
+              <dl class="card__datos">
+                <dt>Edad aprox.</dt><dd>Adulta</dd>
+                <dt>Lugar</dt><dd>Parque Forestal</dd>
+                <dt>Rescate</dt><dd>30/11/2026</dd>
+              </dl>
+            </div>
+            <div class="card__pie">
+              <a href="#" class="btn btn--primario btn--sm">Ver ficha</a>
+              <button type="button" class="btn btn--primario btn--contorno btn--sm">Actualizar estado</button>
+            </div>
+          </article>
+
+          <article class="card card--atencion">
+            <div class="card__media card__media--gato" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="15" cy="28" rx="6" ry="8"/><ellipse cx="49" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="5.5" ry="7.5"/><ellipse cx="40" cy="15" rx="5.5" ry="7.5"/></svg>
+            </div>
+            <div class="card__cuerpo">
+              <div class="card__etiquetas">
+                <span class="badge badge--media">Urgencia media</span>
+                <span class="badge badge--rescatado">Rescatado</span>
+              </div>
+              <h3 class="card__titulo">Michi</h3>
+              <p class="card__subtitulo">Gato atigrado · Caso #R-0147</p>
+              <dl class="card__datos">
+                <dt>Edad aprox.</dt><dd>8 meses</dd>
+                <dt>Lugar</dt><dd>Parque central</dd>
+                <dt>Rescate</dt><dd>27/11/2026</dd>
+              </dl>
+            </div>
+            <div class="card__pie">
+              <a href="#" class="btn btn--primario btn--sm">Ver ficha</a>
+              <button type="button" class="btn btn--primario btn--contorno btn--sm">Actualizar estado</button>
+            </div>
+          </article>
+
+          <article class="card card--estable">
+            <div class="card__media" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="15" cy="28" rx="6" ry="8"/><ellipse cx="49" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="5.5" ry="7.5"/><ellipse cx="40" cy="15" rx="5.5" ry="7.5"/></svg>
+            </div>
+            <div class="card__cuerpo">
+              <div class="card__etiquetas">
+                <span class="badge badge--baja">Urgencia baja</span>
+                <span class="badge badge--adopcion">En adopción</span>
+              </div>
+              <h3 class="card__titulo">Rocky</h3>
+              <p class="card__subtitulo">Perro labrador · Caso #R-0121</p>
+              <dl class="card__datos">
+                <dt>Edad aprox.</dt><dd>4 años</dd>
+                <dt>Lugar</dt><dd>Mercado municipal</dd>
+                <dt>Rescate</dt><dd>02/11/2026</dd>
+              </dl>
+            </div>
+            <div class="card__pie">
+              <a href="#" class="btn btn--primario btn--sm">Ver ficha</a>
+              <button type="button" class="btn btn--secundario btn--sm">Solicitar adopción</button>
+            </div>
+          </article>
+
+          <article class="card card--estable">
+            <div class="card__media" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="15" cy="28" rx="6" ry="8"/><ellipse cx="49" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="5.5" ry="7.5"/><ellipse cx="40" cy="15" rx="5.5" ry="7.5"/></svg>
+            </div>
+            <div class="card__cuerpo">
+              <div class="card__etiquetas">
+                <span class="badge badge--baja">Urgencia baja</span>
+                <span class="badge badge--adoptado">Adoptado</span>
+              </div>
+              <h3 class="card__titulo">Canela</h3>
+              <p class="card__subtitulo">Perra mestiza · Caso #R-0098</p>
+              <dl class="card__datos">
+                <dt>Edad aprox.</dt><dd>3 años</dd>
+                <dt>Lugar</dt><dd>Calle 13 de Mayo</dd>
+                <dt>Rescate</dt><dd>15/10/2026</dd>
+              </dl>
+            </div>
+            <div class="card__pie">
+              <a href="#" class="btn btn--primario btn--sm">Ver ficha</a>
+              <button type="button" class="btn btn--primario btn--contorno btn--sm">Ver seguimiento</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <nav class="paginacion" aria-label="Paginación">
+        <ul>
+          <li><a href="#" class="btn btn--secundario btn--contorno" aria-label="Página anterior">&larr;</a></li>
+          <li><a href="#" class="btn btn--secundario btn--contorno" aria-current="page">1</a></li>
+          <li><a href="#" class="btn btn--secundario btn--contorno">2</a></li>
+          <li><a href="#" class="btn btn--secundario btn--contorno">3</a></li>
+          <li><a href="#" class="btn btn--secundario btn--contorno">4</a></li>
+          <li><a href="#" class="btn btn--secundario btn--contorno" aria-label="Página siguiente">&rarr;</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="pie pie--app">
+    <div class="contenedor">
+      <p>Sistema de Rescate y Adopción · Hecho con HTML5 y CSS3 (Flexbox, Grid y Media Queries)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
